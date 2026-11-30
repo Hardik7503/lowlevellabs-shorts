@@ -1,0 +1,184 @@
+{
+ "slug": "uart-explained",
+ "title": "UART Explained in 60 Seconds: Start Bit, Data, Stop Bit #embedded #uart #shorts",
+ "description": "How UART sends a byte with no clock wire: idle high, a start bit, 8 data bits LSB first, optional parity and a stop bit, timed by an agreed baud rate. Why 115200 baud is about 11.5 KB per second.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #uart #serial #firmware #microcontroller #arduino #embeddedsystems",
+ "beats": [
+  {
+   "say": "UART has no clock wire. So how does the receiver know when each bit arrives?",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Protocols"
+    },
+    {
+     "t": "h",
+     "text": "UART has *no clock*. So how does it work?",
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "Just two wires, crossed over. T X of one chip goes to R X of the other, plus a shared ground.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Wiring"
+    },
+    {
+     "t": "blocks",
+     "hgap": 260,
+     "rows": [
+      [
+       "MCU|TX  RX",
+       "Sensor|RX  TX"
+      ]
+     ],
+     "edges": [
+      [
+       "MCU|TX  RX",
+       "Sensor|RX  TX",
+       "TX → RX"
+      ],
+      [
+       "Sensor|RX  TX",
+       "MCU|TX  RX",
+       "RX ← TX"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "TX goes to RX. And always connect *GND*.",
+     "size": 50,
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "say": "The line idles high. A start bit pulls it low, and that falling edge tells the receiver to start its timer.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Frame"
+    },
+    {
+     "t": "flow",
+     "bh": 108,
+     "per": 0.4,
+     "hot": [
+      1
+     ],
+     "items": [
+      "Idle|line high",
+      "Start bit|pulled low",
+      "8 data bits|LSB first",
+      "Parity|optional",
+      "Stop bit|back high"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Both sides agree on a baud rate, like 115200 bits per second, and sample each bit in the middle.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Baud rate"
+    },
+    {
+     "t": "h",
+     "text": "Both sides agree on *115200*.",
+     "size": 84
+    },
+    {
+     "t": "p",
+     "text": "The receiver samples each bit in the *middle*, timed from the start edge.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "Ten bits per byte, with start and stop. So 115200 baud moves about eleven and a half kilobytes per second.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Quick math"
+    },
+    {
+     "t": "code",
+     "size": 36,
+     "lines": [
+      "115200 / 10 bits = 11520 B/s"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Start + 8 data + stop = *10 bits* per byte.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "On a microcontroller, the UART hardware does all of this for you. You write a byte to the data register, and a shift register clocks it out, bit by bit, at the baud rate.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Inside the MCU"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "Your code|writes DR",
+       "Shift reg|TX",
+       "TX pin"
+      ]
+     ],
+     "edges": [
+      [
+       "Your code|writes DR",
+       "Shift reg|TX"
+      ],
+      [
+       "Shift reg|TX",
+       "TX pin",
+       "bits"
+      ]
+     ],
+     "hot": [
+      "Shift reg|TX"
+     ],
+     "packets": true
+    }
+   ]
+  },
+  {
+   "say": "If the two clocks drift apart by more than a few percent, bits get sampled in the wrong place, and you see garbage.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The classic bug"
+    },
+    {
+     "t": "pair",
+     "left": [
+      "MCU",
+      "115200"
+     ],
+     "right": [
+      "PC",
+      "9600"
+     ],
+     "arrow": "garbage",
+     "broken": 1
+    },
+    {
+     "t": "p",
+     "text": "Wrong baud rate or a drifting clock = *random characters*.",
+     "size": 50,
+     "at": 1.6
+    }
+   ]
+  }
+ ]
+}

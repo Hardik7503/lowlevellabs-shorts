@@ -1,0 +1,184 @@
+{
+ "slug": "circular-buffer",
+ "title": "The Ring Buffer Every Firmware Engineer Uses #embedded #uart #shorts",
+ "description": "The circular (ring) buffer: a fixed array with a head index written by the UART interrupt and a tail index read by main. No malloc, no copying, and with a power-of-two size the wrap-around is a single AND.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #ringbuffer #uart #firmware #datastructures #embeddedc",
+ "beats": [
+  {
+   "say": "Your UART interrupt receives bytes faster than main can handle them. You need a ring buffer.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Data structures"
+    },
+    {
+     "t": "h",
+     "text": "The *ring buffer* every firmware uses.",
+     "size": 88
+    }
+   ]
+  },
+  {
+   "say": "The interrupt writes at the head. Main reads from the tail. Neither waits for the other.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Producer and consumer"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "UART ISR|producer",
+       "Ring buffer",
+       "main()|consumer"
+      ]
+     ],
+     "edges": [
+      [
+       "UART ISR|producer",
+       "Ring buffer",
+       "head"
+      ],
+      [
+       "Ring buffer",
+       "main()|consumer",
+       "tail"
+      ]
+     ],
+     "hot": [
+      "Ring buffer"
+     ],
+     "packets": true
+    }
+   ]
+  },
+  {
+   "say": "When the head reaches the end of the array, it wraps around to zero. A fixed array, used forever. No malloc.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Wrap around"
+    },
+    {
+     "t": "blocks",
+     "bh": 100,
+     "rows": [
+      [
+       "[0]",
+       "[1]",
+       "[2]"
+      ],
+      [
+       "[5]",
+       "[4]",
+       "[3]"
+      ]
+     ],
+     "edges": [
+      [
+       "[0]",
+       "[1]"
+      ],
+      [
+       "[1]",
+       "[2]"
+      ],
+      [
+       "[2]",
+       "[3]"
+      ],
+      [
+       "[3]",
+       "[4]"
+      ],
+      [
+       "[4]",
+       "[5]"
+      ],
+      [
+       "[5]",
+       "[0]"
+      ]
+     ],
+     "hot": [
+      "[0]"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "After the last slot, back to *zero*.",
+     "size": 50,
+     "at": 3.2
+    }
+   ]
+  },
+  {
+   "say": "Make the size a power of two, and the wrap is a single AND instead of a slow divide.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The fast trick"
+    },
+    {
+     "t": "code",
+     "size": 34,
+     "good": [
+      3
+     ],
+     "lines": [
+      "#define SIZE 64   // power of 2",
+      "",
+      "buf[head] = byte;",
+      "head = (head + 1) & (SIZE - 1);"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Why is it safe without a lock? With one producer and one consumer, the interrupt only writes the head, and main only writes the tail. Mark both indexes volatile, and keep them a single word, so updates are atomic.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Lock-free"
+    },
+    {
+     "t": "blocks",
+     "hgap": 200,
+     "rows": [
+      [
+       "ISR|writes head",
+       "main()|writes tail"
+      ]
+     ],
+     "hot": [
+      "ISR|writes head",
+      "main()|writes tail"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "One writer per index. *volatile*, word-sized, no lock needed.",
+     "size": 50,
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "say": "Empty when head equals tail. Full when head plus one equals tail. Keep one slot free, and you never confuse the two.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Empty vs full"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Empty: *head == tail*",
+      "Full: *head + 1 == tail*",
+      "One slot always left free"
+     ]
+    }
+   ]
+  }
+ ]
+}

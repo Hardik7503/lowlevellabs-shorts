@@ -1,0 +1,214 @@
+{
+ "slug": "dma-explained",
+ "title": "DMA Explained: Moving Data Without the CPU #embedded #stm32 #shorts",
+ "description": "What DMA does in a microcontroller: the CPU sets source, destination and length, the DMA controller moves the data, and one interrupt fires when it is done. Plus the cache trap on Cortex-M7.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #dma #stm32 #firmware #microcontroller #embeddedsystems",
+ "beats": [
+  {
+   "say": "Your CPU is wasting its time copying bytes. DMA fixes that.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Microcontrollers"
+    },
+    {
+     "t": "h",
+     "text": "Stop making your CPU *copy bytes*.",
+     "size": 96
+    }
+   ]
+  },
+  {
+   "say": "Without DMA, every byte from the UART goes through the CPU. Read it, store it in RAM, repeat. Thousands of times a second.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Without DMA"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "UART"
+      ],
+      [
+       "CPU|load + store"
+      ],
+      [
+       "RAM"
+      ]
+     ],
+     "edges": [
+      [
+       "UART",
+       "CPU|load + store",
+       "every byte"
+      ],
+      [
+       "CPU|load + store",
+       "RAM"
+      ]
+     ],
+     "hot": [
+      "CPU|load + store"
+     ],
+     "packets": true
+    },
+    {
+     "t": "p",
+     "text": "The CPU becomes a *very expensive* memcpy.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "With DMA, a separate controller moves the data straight into memory. The CPU is free to do real work.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "With DMA"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "UART",
+       "DMA",
+       "RAM"
+      ],
+      [
+       "CPU|free to work"
+      ]
+     ],
+     "edges": [
+      [
+       "UART",
+       "DMA",
+       "req"
+      ],
+      [
+       "DMA",
+       "RAM",
+       "write"
+      ]
+     ],
+     "hot": [
+      "DMA"
+     ],
+     "packets": true
+    },
+    {
+     "t": "p",
+     "text": "Peripheral to memory, *no CPU* in the loop.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "Setup is three things: a source address, a destination address, and how many bytes.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Setup"
+    },
+    {
+     "t": "code",
+     "title": "dma.c (STM32F4)",
+     "size": 30,
+     "per": 0.4,
+     "lines": [
+      "DMA1_Stream5->PAR  = (uint32_t)&USART2->DR;",
+      "DMA1_Stream5->M0AR = (uint32_t)rx_buf;",
+      "DMA1_Stream5->NDTR = 64;",
+      "DMA1_Stream5->CR  |= DMA_SxCR_EN;"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Most DMA controllers also support circular mode. When the buffer fills, it wraps to the start automatically, perfect for continuous ADC sampling or a UART receive stream that never stops.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Circular mode"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "ADC",
+       "DMA|circular",
+       "Buffer|wraps"
+      ]
+     ],
+     "edges": [
+      [
+       "ADC",
+       "DMA|circular"
+      ],
+      [
+       "DMA|circular",
+       "Buffer|wraps"
+      ]
+     ],
+     "hot": [
+      "DMA|circular"
+     ],
+     "packets": true
+    },
+    {
+     "t": "p",
+     "text": "Half-complete interrupt: process one half while DMA fills the *other*.",
+     "size": 50,
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "say": "When it finishes, you get one interrupt for sixty four bytes, instead of sixty four interrupts.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Done"
+    },
+    {
+     "t": "h",
+     "text": "*1* interrupt, not *64*.",
+     "size": 100
+    },
+    {
+     "t": "p",
+     "text": "Transfer-complete, half-complete and error flags tell you what happened.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "The trap: with a data cache, the CPU can read stale data the DMA already replaced. Invalidate the cache first, or use a non cacheable buffer.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The trap · Cortex-M7"
+    },
+    {
+     "t": "pair",
+     "left": [
+      "Cache",
+      "old"
+     ],
+     "right": [
+      "RAM",
+      "new"
+     ],
+     "arrow": "stale!",
+     "broken": 1
+    },
+    {
+     "t": "p",
+     "text": "Invalidate before reading. Clean before sending. Or use a *non-cacheable* buffer.",
+     "size": 50,
+     "at": 1.6
+    }
+   ]
+  }
+ ]
+}

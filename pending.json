@@ -1,0 +1,37 @@
+[
+ {
+  "branch": "shorts-2026-11-30",
+  "file": "interview-memory-sections.mp4",
+  "slug": "interview-memory-sections",
+  "title": "Text, Data, BSS, Heap, Stack: Where Your Variables Live #embedded #shorts",
+  "description": "The memory layout of a C program on a microcontroller: code and constants in flash (.text, .rodata), initialised globals in .data, zeroed globals in .bss, then the heap growing up and the stack growing down in RAM.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #cprogramming #memory #firmware #interviewprep #embeddedc"
+ },
+ {
+  "branch": "shorts-2026-11-30",
+  "file": "spi-explained.mp4",
+  "slug": "spi-explained",
+  "title": "SPI Explained: MOSI, MISO, SCK and Chip Select #embedded #spi #shorts",
+  "description": "How SPI works: one controller drives the clock, data shifts out on MOSI and in on MISO at the same time, and each peripheral has its own chip-select line. Fast, full duplex, but more wires than I2C.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #spi #protocols #firmware #microcontroller #stm32 #embeddedsystems"
+ },
+ {
+  "branch": "shorts-2026-11-30",
+  "file": "struct-padding.mp4",
+  "slug": "struct-padding",
+  "title": "Why sizeof(struct) Is Bigger Than You Think #embedded #cprogramming #shorts",
+  "description": "Struct padding in C: the compiler aligns each member to its natural boundary, so a struct with char, int, char can be 12 bytes instead of 6. Reorder members largest-first to save RAM, and be careful with packed.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #cprogramming #embeddedc #firmware #memory #interviewprep"
+ },
+ {
+  "branch": "shorts-2026-11-30",
+  "file": "uart-explained.mp4",
+  "slug": "uart-explained",
+  "title": "UART Explained in 60 Seconds: Start Bit, Data, Stop Bit #embedded #uart #shorts",
+  "description": "How UART sends a byte with no clock wire: idle high, a start bit, 8 data bits LSB first, optional parity and a stop bit, timed by an agreed baud rate. Why 115200 baud is about 11.5 KB per second.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #uart #serial #firmware #microcontroller #arduino #embeddedsystems"
+ },
+ {
+  "branch": "shorts-2026-11-30",
+  "file": "watchdog-timer.mp4",
+  "slug": "watchdog-timer",
+  "title": "The Watchdog Timer: Your Firmware's Last Line of Defense #embedded #shorts",
+  "description": "How a watchdog timer works: a hardware counter that resets the chip unless firmware refreshes it in time. Why you should only kick it when the system is really healthy, and the difference between an independent and a window watchdog.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #watchdog #firmware #stm32 #reliability #embeddedsystems"
+ }
+]

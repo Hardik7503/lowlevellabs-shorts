@@ -21,7 +21,7 @@ import engine
 from PIL import Image
 
 TTS_DIR = os.environ.get('KOKORO_DIR', os.path.expanduser('~/tts'))
-VOICE, SPEED, SR = 'am_michael', 1.1, 44100
+VOICE, SPEED, SR = 'am_michael', float(os.environ.get('VOICE_SPEED', '1.0')), 44100
 
 def ensure_model():
     os.makedirs(TTS_DIR, exist_ok=True)

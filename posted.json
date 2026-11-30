@@ -1,6 +1,47 @@
 [
- {"date": "2026-11-30", "slug": "volatile", "url": "https://youtube.com/shorts/e24cmfJlO88"},
- {"date": "2026-11-30", "slug": "mutex-vs-semaphore", "url": "https://youtube.com/shorts/2JkWxB1FBLE"},
- {"date": "2026-11-30", "slug": "before-main", "url": "https://youtube.com/shorts/VQvXmoJr8q8"},
- {"date": "2026-11-30", "slug": "isr-rules", "url": "https://youtube.com/shorts/g7MQA832mPQ"}
+ {
+  "date": "2026-11-30",
+  "slug": "volatile",
+  "url": "https://youtube.com/shorts/e24cmfJlO88"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "mutex-vs-semaphore",
+  "url": "https://youtube.com/shorts/2JkWxB1FBLE"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "before-main",
+  "url": "https://youtube.com/shorts/VQvXmoJr8q8"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "isr-rules",
+  "url": "https://youtube.com/shorts/g7MQA832mPQ"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "circular-buffer",
+  "url": "https://youtube.com/shorts/wyKJUTUfOwA"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "debouncing",
+  "url": "https://youtube.com/shorts/4QZPBzqIQig"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "dma-explained",
+  "url": "https://youtube.com/shorts/_iExiTzyDWw"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "endianness",
+  "url": "https://youtube.com/shorts/nGGOyIui24I"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "i2c-explained",
+  "url": "https://youtube.com/shorts/zb9lhjOFRMs"
+ }
 ]

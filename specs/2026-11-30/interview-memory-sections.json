@@ -1,0 +1,166 @@
+{
+ "slug": "interview-memory-sections",
+ "title": "Text, Data, BSS, Heap, Stack: Where Your Variables Live #embedded #shorts",
+ "description": "The memory layout of a C program on a microcontroller: code and constants in flash (.text, .rodata), initialised globals in .data, zeroed globals in .bss, then the heap growing up and the stack growing down in RAM.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #cprogramming #memory #firmware #interviewprep #embeddedc",
+ "beats": [
+  {
+   "say": "Interview question: where does each variable in your program actually live?",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Interview favourite"
+    },
+    {
+     "t": "h",
+     "text": "Where does each variable *live*?",
+     "size": 92
+    }
+   ]
+  },
+  {
+   "say": "Code and constants live in flash, in the text and read only data sections. They never change.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Flash"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       ".text|code"
+      ],
+      [
+       ".rodata|const tables, strings"
+      ]
+     ],
+     "hot": [
+      ".text|code"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Read-only. Survives power off.",
+     "size": 50,
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "say": "In RAM: data holds initialized globals, B S S holds globals that start at zero. Then the heap grows up, and the stack grows down.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "RAM"
+    },
+    {
+     "t": "blocks",
+     "bh": 100,
+     "vgap": 70,
+     "rows": [
+      [
+       ".data|int x = 5;"
+      ],
+      [
+       ".bss|static int y;"
+      ],
+      [
+       "heap|grows up ↑"
+      ],
+      [
+       "stack|grows down ↓"
+      ]
+     ],
+     "hot": [
+      "stack|grows down ↓"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Local variables go on the stack. Malloc goes on the heap. Static locals go in data or B S S, not the stack.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Quick quiz"
+    },
+    {
+     "t": "code",
+     "size": 32,
+     "per": 0.35,
+     "lines": [
+      "const int k = 3;     // .rodata",
+      "int g = 7;           // .data",
+      "static int s;        // .bss",
+      "void f(void) {",
+      "    int local;       // stack",
+      "    p = malloc(8);   // heap",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "And the start up code is what fills these sections. It copies data from flash into RAM, and zeroes B S S, before main is ever called.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Who sets it up?"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "FLASH|.data init values",
+       "RAM|.data"
+      ]
+     ],
+     "edges": [
+      [
+       "FLASH|.data init values",
+       "RAM|.data",
+       "copy"
+      ]
+     ],
+     "hot": [
+      "RAM|.data"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Startup code: copy *.data*, zero *.bss*, then call main().",
+     "size": 50,
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "say": "If the stack and heap grow into each other, you corrupt memory silently. Size your stack, and avoid malloc where you can.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The danger"
+    },
+    {
+     "t": "pair",
+     "left": [
+      "heap",
+      "↑"
+     ],
+     "right": [
+      "stack",
+      "↓"
+     ],
+     "arrow": "collision",
+     "broken": 1
+    },
+    {
+     "t": "p",
+     "text": "No MMU to stop it. Memory gets *silently* corrupted.",
+     "size": 50,
+     "at": 1.6
+    }
+   ]
+  }
+ ]
+}

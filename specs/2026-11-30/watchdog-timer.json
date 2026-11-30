@@ -1,0 +1,160 @@
+{
+ "slug": "watchdog-timer",
+ "title": "The Watchdog Timer: Your Firmware's Last Line of Defense #embedded #shorts",
+ "description": "How a watchdog timer works: a hardware counter that resets the chip unless firmware refreshes it in time. Why you should only kick it when the system is really healthy, and the difference between an independent and a window watchdog.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #watchdog #firmware #stm32 #reliability #embeddedsystems",
+ "beats": [
+  {
+   "say": "Your device froze in the field, and nobody is there to press reset. That's what the watchdog is for.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Reliability"
+    },
+    {
+     "t": "h",
+     "text": "Frozen in the field. *Nobody* to press reset.",
+     "size": 88
+    }
+   ]
+  },
+  {
+   "say": "The watchdog is a hardware counter running on its own clock. If it reaches zero, it resets the whole chip.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "How it works"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "LSI clock|own oscillator"
+      ],
+      [
+       "Watchdog|counting down"
+      ],
+      [
+       "RESET|whole chip"
+      ]
+     ],
+     "edges": [
+      [
+       "LSI clock|own oscillator",
+       "Watchdog|counting down"
+      ],
+      [
+       "Watchdog|counting down",
+       "RESET|whole chip",
+       "reaches 0"
+      ]
+     ],
+     "hot": [
+      "RESET|whole chip"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Healthy firmware refreshes it in time. We call that kicking the dog. If the code hangs, the kicks stop, and the chip reboots.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Kick the dog"
+    },
+    {
+     "t": "blocks",
+     "hgap": 220,
+     "rows": [
+      [
+       "main loop",
+       "Watchdog"
+      ],
+      [
+       "Hang!|no more kicks",
+       "Reset"
+      ]
+     ],
+     "edges": [
+      [
+       "main loop",
+       "Watchdog",
+       "kick"
+      ],
+      [
+       "Hang!|no more kicks",
+       "Reset",
+       "timeout"
+      ]
+     ],
+     "hot": [
+      "Reset"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The mistake: kicking it from a timer interrupt. The interrupt keeps running while your main loop is stuck, so it never resets.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The mistake"
+    },
+    {
+     "t": "code",
+     "size": 34,
+     "bad": [
+      1
+     ],
+     "lines": [
+      "void TIM2_IRQHandler(void) {",
+      "    IWDG->KR = 0xAAAA;  // kick",
+      "}"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The ISR stays alive while main is *stuck*.",
+     "size": 50,
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "say": "After a watchdog reset, read the reset flags at boot. Knowing it was the watchdog, and how often, is your best clue to a hang you could never reproduce on your desk.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "After the reset"
+    },
+    {
+     "t": "code",
+     "size": 34,
+     "lines": [
+      "if (RCC->CSR & RCC_CSR_IWDGRSTF) {",
+      "    log_event(WDG_RESET);",
+      "}",
+      "RCC->CSR |= RCC_CSR_RMVF; // clear"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Kick it only after every important task has checked in. A window watchdog also resets you for kicking too early.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Do it right"
+    },
+    {
+     "t": "bullets",
+     "mark": "✓",
+     "items": [
+      "Kick from *main*, after all tasks report healthy",
+      "*Window* watchdog: too early also resets",
+      "Log the reset cause at boot"
+     ]
+    }
+   ]
+  }
+ ]
+}

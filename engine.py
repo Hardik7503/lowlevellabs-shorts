@@ -238,7 +238,8 @@ def draw_el(el, ctx, y, info, p, tloc):
             ax0, ay0, ax1, ay1 = pos[a]; bx0, by0, bx1, by1 = pos[b]
             acx, acy = (ax0 + ax1) / 2, (ay0 + ay1) / 2; bcx, bcy = (bx0 + bx1) / 2, (by0 + by1) / 2
             if abs(acy - bcy) < 5:  # same row
-                return ((ax1, acy), (bx0, bcy)) if acx < bcx else ((ax0, acy), (bx1, bcy))
+                o = -16 if acx < bcx else 16
+                return ((ax1, acy + o), (bx0, bcy + o)) if acx < bcx else ((ax0, acy + o), (bx1, bcy + o))
             return ((acx, ay1 if acy < bcy else ay0), (bcx, by0 if acy < bcy else by1))
         for j, e in enumerate(el.get('edges', [])):
             a, b = e[0], e[1]; lab = e[2] if len(e) > 2 else ''
@@ -253,7 +254,7 @@ def draw_el(el, ctx, y, info, p, tloc):
             if lab and ba > 0.6:
                 fl = inter('SemiBold', 26); lw = d.textlength(lab, font=fl)
                 lx, ly = (sx + ex) / 2, (sy + ey) / 2
-                if abs(sy - ey) < 5: d.text((lx - lw / 2, ly - 40), lab, font=fl, fill=(240, 200, 170, al))
+                if abs(sy - ey) < 5: d.text((lx - lw / 2, ly - 40 if ex > sx else ly + 10), lab, font=fl, fill=(240, 200, 170, al))
                 else: d.text((lx + 14, ly - 14), lab, font=fl, fill=(240, 200, 170, al))
             if el.get('packets') and ba >= 1:
                 ph = ((tloc - t_edges) * 0.6 + j * 0.37) % 1.0

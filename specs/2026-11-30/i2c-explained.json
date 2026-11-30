@@ -1,0 +1,182 @@
+{
+ "slug": "i2c-explained",
+ "title": "I2C Explained: Two Wires, Many Devices #embedded #i2c #shorts",
+ "description": "How I2C talks to many devices on two wires: open-drain SDA and SCL with pull-up resistors, a start condition, a 7-bit address, ACK/NACK after every byte, and a stop condition.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #i2c #protocols #firmware #microcontroller #arduino #embeddedsystems",
+ "beats": [
+  {
+   "say": "I 2 C connects dozens of chips, sensors, E E PROMs and clocks, with just two wires. Here's the trick.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Protocols"
+    },
+    {
+     "t": "h",
+     "text": "Dozens of chips. *Two wires.*",
+     "size": 96
+    }
+   ]
+  },
+  {
+   "say": "Every device shares the same two lines: S D A for data, and S C L for the clock. Each chip has its own seven bit address, so the controller simply calls out who it wants to talk to.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The bus"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "MCU|controller"
+      ],
+      [
+       "Temp|0x48",
+       "EEPROM|0x50",
+       "RTC|0x68"
+      ]
+     ],
+     "edges": [
+      [
+       "MCU|controller",
+       "Temp|0x48"
+      ],
+      [
+       "MCU|controller",
+       "EEPROM|0x50"
+      ],
+      [
+       "MCU|controller",
+       "RTC|0x68"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Same two wires. A *7-bit address* picks the chip.",
+     "size": 50,
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "say": "Devices never drive the line high. They only pull it low, and pull-up resistors bring it back up. That's open drain.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Open drain"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "3.3 V"
+      ],
+      [
+       "Pull-up|4.7 kΩ"
+      ],
+      [
+       "SDA line|any device pulls low"
+      ]
+     ],
+     "edges": [
+      [
+       "3.3 V",
+       "Pull-up|4.7 kΩ"
+      ],
+      [
+       "Pull-up|4.7 kΩ",
+       "SDA line|any device pulls low"
+      ]
+     ],
+     "hot": [
+      "Pull-up|4.7 kΩ"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "No pull-ups? The bus *never* goes high.",
+     "size": 50,
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "say": "A transaction starts with a start condition, then the address and a read or write bit. The device answers with an ACK.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "One transaction"
+    },
+    {
+     "t": "flow",
+     "bh": 108,
+     "per": 0.4,
+     "hot": [
+      2
+     ],
+     "items": [
+      "START|SDA falls, SCL high",
+      "Address + R/W|7 bits + 1",
+      "ACK|device pulls SDA low",
+      "Data bytes|ACK after each",
+      "STOP|SDA rises, SCL high"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Because the lines are open drain, any device can hold the clock low to say wait, I'm not ready. That's called clock stretching, and some controllers don't support it.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Clock stretching"
+    },
+    {
+     "t": "blocks",
+     "hgap": 220,
+     "rows": [
+      [
+       "Controller|drives SCL",
+       "Slow sensor|holds SCL low"
+      ]
+     ],
+     "edges": [
+      [
+       "Slow sensor|holds SCL low",
+       "Controller|drives SCL",
+       "wait!"
+      ]
+     ],
+     "hot": [
+      "Slow sensor|holds SCL low"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The controller *waits* until SCL is released.",
+     "size": 50,
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "say": "No ACK? It's almost always one of three things: the wrong address, often a seven bit versus eight bit mix up, missing pull up resistors, or a chip that isn't powered. Check those first.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Debugging"
+    },
+    {
+     "t": "bullets",
+     "mark": "✗",
+     "items": [
+      "Wrong *address* (7-bit vs 8-bit)",
+      "Missing *pull-ups*",
+      "Device not *powered*"
+     ]
+    }
+   ]
+  }
+ ]
+}

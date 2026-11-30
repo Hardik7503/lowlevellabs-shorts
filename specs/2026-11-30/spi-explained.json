@@ -1,0 +1,193 @@
+{
+ "slug": "spi-explained",
+ "title": "SPI Explained: MOSI, MISO, SCK and Chip Select #embedded #spi #shorts",
+ "description": "How SPI works: one controller drives the clock, data shifts out on MOSI and in on MISO at the same time, and each peripheral has its own chip-select line. Fast, full duplex, but more wires than I2C.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #spi #protocols #firmware #microcontroller #stm32 #embeddedsystems",
+ "beats": [
+  {
+   "say": "SPI is the fastest common bus on a microcontroller. Here's how it works.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Protocols"
+    },
+    {
+     "t": "h",
+     "text": "*SPI* in 60 seconds.",
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "Four wires. The controller drives the clock. MOSI carries data out, MISO carries data back, and chip select picks the device.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Four wires"
+    },
+    {
+     "t": "blocks",
+     "hgap": 300,
+     "rows": [
+      [
+       "Controller|MCU",
+       "Peripheral|flash"
+      ]
+     ],
+     "edges": [
+      [
+       "Controller|MCU",
+       "Peripheral|flash",
+       "SCK  MOSI  CS"
+      ],
+      [
+       "Peripheral|flash",
+       "Controller|MCU",
+       "MISO"
+      ]
+     ],
+     "packets": true
+    },
+    {
+     "t": "p",
+     "text": "The controller *always* drives the clock.",
+     "size": 50,
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "say": "Every clock edge shifts one bit out and one bit in, at the same time. It's like two shift registers in a loop.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Full duplex"
+    },
+    {
+     "t": "blocks",
+     "hgap": 260,
+     "rows": [
+      [
+       "Shift reg|MCU",
+       "Shift reg|device"
+      ]
+     ],
+     "edges": [
+      [
+       "Shift reg|MCU",
+       "Shift reg|device",
+       "MOSI"
+      ],
+      [
+       "Shift reg|device",
+       "Shift reg|MCU",
+       "MISO"
+      ]
+     ],
+     "packets": true
+    },
+    {
+     "t": "p",
+     "text": "To *read* a byte, you must *send* one. Usually a dummy 0xFF.",
+     "size": 50,
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "say": "More devices? Share the clock and data lines, but give each one its own chip select.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Multiple devices"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "MCU"
+      ],
+      [
+       "Flash|CS0",
+       "Display|CS1",
+       "Sensor|CS2"
+      ]
+     ],
+     "edges": [
+      [
+       "MCU",
+       "Flash|CS0"
+      ],
+      [
+       "MCU",
+       "Display|CS1"
+      ],
+      [
+       "MCU",
+       "Sensor|CS2"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Only the device with CS *low* listens.",
+     "size": 50,
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "say": "Four modes set the clock polarity and phase. If data looks shifted by one bit, check the mode first.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "CPOL / CPHA"
+    },
+    {
+     "t": "h",
+     "text": "4 modes. *Match the datasheet.*",
+     "size": 80
+    },
+    {
+     "t": "p",
+     "text": "Wrong mode = data shifted by one bit, or *all zeros*.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "Compared to I 2 C, SPI is faster and simpler, with no addresses and no acknowledgements. The cost is more wires, and no built in way to know if the device even heard you.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "SPI vs I2C"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SPI: *faster*, full duplex, no addressing",
+      "I2C: *2 wires*, many devices, ACK per byte",
+      "SPI has no ACK: verify with a *read-back*"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Use SPI for flash, displays and fast sensors. Tens of megahertz, but one extra wire per device.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Use SPI for"
+    },
+    {
+     "t": "bullets",
+     "mark": "✓",
+     "items": [
+      "*Flash* and SD cards",
+      "*Displays*",
+      "Fast *ADCs* and sensors"
+     ]
+    }
+   ]
+  }
+ ]
+}

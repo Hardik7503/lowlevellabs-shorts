@@ -1,0 +1,161 @@
+{
+ "slug": "endianness",
+ "title": "Little Endian vs Big Endian: The Bug in Your Byte Order #embedded #shorts",
+ "description": "Endianness explained: little endian stores the least significant byte first (ARM Cortex-M, x86), big endian stores the most significant first (network byte order). Where it bites: networking, CAN, and binary files.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #endianness #cprogramming #networking #firmware #interviewprep",
+ "beats": [
+  {
+   "say": "You send 0x12345678 over the network, and the other side reads 0x78563412. Welcome to endianness.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Interview favourite"
+    },
+    {
+     "t": "h",
+     "text": "You sent *0x12345678*. They got *0x78563412*.",
+     "size": 82
+    }
+   ]
+  },
+  {
+   "say": "Little endian stores the smallest byte first, at the lowest address. ARM Cortex M and x86 work this way.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Little endian"
+    },
+    {
+     "t": "blocks",
+     "bh": 110,
+     "hgap": 30,
+     "rows": [
+      [
+       "0x78|addr+0",
+       "0x56|addr+1",
+       "0x34|addr+2",
+       "0x12|addr+3"
+      ]
+     ],
+     "hot": [
+      "0x78|addr+0"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Least significant byte *first*. ARM Cortex-M, x86.",
+     "size": 50,
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "say": "Big endian stores the biggest byte first. Network protocols use it, so it's called network byte order.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Big endian"
+    },
+    {
+     "t": "blocks",
+     "bh": 110,
+     "hgap": 30,
+     "rows": [
+      [
+       "0x12|addr+0",
+       "0x34|addr+1",
+       "0x56|addr+2",
+       "0x78|addr+3"
+      ]
+     ],
+     "hot": [
+      "0x12|addr+0"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Most significant byte *first*. TCP/IP, many file formats.",
+     "size": 50,
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "say": "Where it bites: network packets, CAN frames, sensor registers, and binary files. Any time bytes leave your CPU, the other side might not agree on the order.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Where it bites"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "MCU|little endian"
+      ],
+      [
+       "Network|big endian",
+       "File|spec decides"
+      ]
+     ],
+     "edges": [
+      [
+       "MCU|little endian",
+       "Network|big endian",
+       "swap"
+      ],
+      [
+       "MCU|little endian",
+       "File|spec decides"
+      ]
+     ],
+     "hot": [
+      "Network|big endian"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Check it in two lines. Store a one in a thirty two bit integer, and look at the byte at the lowest address. If it's one, you're on a little endian machine.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Detect it"
+    },
+    {
+     "t": "code",
+     "size": 36,
+     "lines": [
+      "uint32_t x = 1;",
+      "bool little = *(uint8_t *)&x == 1;"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Never cast a byte buffer straight to an int. Convert explicitly with h t o n l and n t o h l, or assemble the value with shifts. Shifts give the same result on every CPU, whatever its byte order.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The fix"
+    },
+    {
+     "t": "code",
+     "size": 32,
+     "good": [
+      0,
+      1
+     ],
+     "lines": [
+      "uint32_t v = (b[0] << 24) | (b[1] << 16)",
+      "           | (b[2] << 8)  |  b[3];"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Explicit shifts work on *any* CPU.",
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "slug": "struct-padding",
+ "title": "Why sizeof(struct) Is Bigger Than You Think #embedded #cprogramming #shorts",
+ "description": "Struct padding in C: the compiler aligns each member to its natural boundary, so a struct with char, int, char can be 12 bytes instead of 6. Reorder members largest-first to save RAM, and be careful with packed.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #cprogramming #embeddedc #firmware #memory #interviewprep",
+ "beats": [
+  {
+   "say": "Three fields, six bytes of data. So why does size of say twelve? The answer is padding, and it's a favourite interview question.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Embedded C"
+    },
+    {
+     "t": "h",
+     "text": "6 bytes of data. *sizeof = 12.*",
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "Here's the struct. A char, a four byte int, and another char.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The struct"
+    },
+    {
+     "t": "code",
+     "size": 36,
+     "per": 0.3,
+     "lines": [
+      "struct sensor {",
+      "    char  id;      // 1",
+      "    int   value;   // 4",
+      "    char  flags;   // 1",
+      "};  // sizeof = 12 (typical 32-bit)"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The CPU wants a four byte int on a four byte boundary. So the compiler inserts three padding bytes after the first char, and three more at the end.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Padding"
+    },
+    {
+     "t": "blocks",
+     "bh": 110,
+     "rows": [
+      [
+       "id|1 byte",
+       "pad|3 bytes"
+      ],
+      [
+       "value|4 bytes"
+      ],
+      [
+       "flags|1 byte",
+       "pad |3 bytes"
+      ]
+     ],
+     "hot": [
+      "pad|3 bytes",
+      "pad |3 bytes"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "*6 bytes* wasted out of 12.",
+     "size": 50,
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "say": "The fix is free. Order members from largest to smallest, so the small ones pack together at the end. Now it's eight bytes. Across an array of a thousand structs, that's four kilobytes of RAM saved.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "The fix"
+    },
+    {
+     "t": "code",
+     "size": 36,
+     "good": [
+      1
+     ],
+     "lines": [
+      "struct sensor {",
+      "    int   value;",
+      "    char  id;",
+      "    char  flags;",
+      "};  // sizeof = 8"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Largest first. *4 bytes* saved per struct.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "Why does the CPU care? An aligned four byte load is one bus access. A misaligned one can take two accesses, or trap. Padding trades a few bytes of RAM for speed and safety.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Why align?"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "Aligned|1 bus access"
+      ],
+      [
+       "Misaligned|2 accesses or a fault"
+      ]
+     ],
+     "hot": [
+      "Misaligned|2 accesses or a fault"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Padding = a little RAM for *speed and safety*.",
+     "size": 50,
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "say": "Packed structs remove all padding, but unaligned access can be slower, or even fault on a Cortex M zero.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "What about packed?"
+    },
+    {
+     "t": "pair",
+     "left": [
+      "packed",
+      "6 bytes"
+     ],
+     "right": [
+      "Cortex-M0",
+      "fault"
+     ],
+     "arrow": "unaligned",
+     "broken": 1
+    },
+    {
+     "t": "p",
+     "text": "Use *packed* only for wire formats and file headers.",
+     "size": 50,
+     "at": 1.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "slug": "debouncing",
+ "title": "Why Your Button Press Counts 5 Times: Switch Debouncing #embedded #shorts",
+ "description": "Mechanical switches bounce for a few milliseconds, so one press looks like many. Fix it in hardware with an RC filter, or in firmware by sampling and only accepting a state that stays stable for about 10 to 20 ms.\n\nFull deep-dive: https://lowlevellabs.in\n\n#embedded #debounce #gpio #arduino #firmware #electronics",
+ "beats": [
+  {
+   "say": "You press the button once, and your counter jumps by five. The button isn't broken, and neither is your code. The contacts are bouncing.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "GPIO"
+    },
+    {
+     "t": "h",
+     "text": "One press. Counter jumps by *5*.",
+     "size": 96
+    }
+   ]
+  },
+  {
+   "say": "Metal contacts bounce for a few milliseconds when they close. Your fast microcontroller sees every bounce as a new press.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "What really happens"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "Button|metal contacts"
+      ],
+      [
+       "Bounce|~1-10 ms of noise"
+      ],
+      [
+       "GPIO|sees 5 edges"
+      ]
+     ],
+     "edges": [
+      [
+       "Button|metal contacts",
+       "Bounce|~1-10 ms of noise"
+      ],
+      [
+       "Bounce|~1-10 ms of noise",
+       "GPIO|sees 5 edges"
+      ]
+     ],
+     "hot": [
+      "Bounce|~1-10 ms of noise"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Hardware fix: a resistor and capacitor smooth the edge, and a Schmitt trigger input cleans it up.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Fix 1 · hardware"
+    },
+    {
+     "t": "blocks",
+     "rows": [
+      [
+       "Button",
+       "RC filter",
+       "Schmitt|input"
+      ]
+     ],
+     "edges": [
+      [
+       "Button",
+       "RC filter"
+      ],
+      [
+       "RC filter",
+       "Schmitt|input"
+      ]
+     ],
+     "hot": [
+      "RC filter"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Smooth the edge, then *square* it up.",
+     "size": 50,
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Firmware fix: sample the pin every millisecond, and only accept a new state once it's been stable for about twenty samples.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Fix 2 · firmware"
+    },
+    {
+     "t": "code",
+     "size": 32,
+     "per": 0.3,
+     "lines": [
+      "// called every 1 ms",
+      "if (pin != last) { count = 0; last = pin; }",
+      "else if (++count == 20) state = pin;"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "A common software approach: shift the pin reading into a byte every millisecond. When the byte becomes all ones, or all zeros, the button has truly settled.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Shift-register debounce"
+    },
+    {
+     "t": "code",
+     "size": 34,
+     "lines": [
+      "hist = (hist << 1) | pin;",
+      "if (hist == 0xFF) pressed  = true;",
+      "if (hist == 0x00) pressed  = false;"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "8 identical samples in a row = *stable*.",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "say": "Avoid putting a delay inside the button interrupt. It blocks everything else, and counting raw edges still gets fooled. Sample the pin on a regular timer tick instead. It's cheap, predictable, and works for every button.",
+   "els": [
+    {
+     "t": "kicker",
+     "text": "Avoid"
+    },
+    {
+     "t": "bullets",
+     "mark": "✗",
+     "items": [
+      "*delay()* inside the button handler",
+      "Counting raw *edge interrupts*"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Sample on a *timer tick*. Cheap and reliable.",
+     "size": 50
+    }
+   ]
+  }
+ ]
+}
