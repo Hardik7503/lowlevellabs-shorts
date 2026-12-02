@@ -68,5 +68,30 @@
   "date": "2026-12-01",
   "slug": "interview-memory-sections",
   "url": "https://youtube.com/shorts/i51cAwvogXo"
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "const-vs-volatile-vs-static",
+  "url": "https://youtube.com/shorts/6Di2BpygSRU"
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "static-keyword-3-meanings",
+  "url": "https://youtube.com/shorts/QTEfPPCV5R4"
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "bit-manipulation-tricks",
+  "url": "https://youtube.com/shorts/e6rgArMgXH8"
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "integer-promotion-bug",
+  "url": "https://youtube.com/shorts/eTkVRxSs3v4"
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "function-pointers-callbacks",
+  "url": "https://youtube.com/shorts/cC_VgE7wKYo"
  }
 ]
