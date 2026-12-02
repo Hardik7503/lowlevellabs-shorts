@@ -43,5 +43,30 @@
   "date": "2026-11-30",
   "slug": "i2c-explained",
   "url": "https://youtube.com/shorts/zb9lhjOFRMs"
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "watchdog-timer",
+  "url": "https://youtube.com/shorts/h6FY-aI0F8k"
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "uart-explained",
+  "url": "https://youtube.com/shorts/immXZfknMlI"
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "struct-padding",
+  "url": "https://youtube.com/shorts/ZuurZOl10rA"
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "spi-explained",
+  "url": "https://youtube.com/shorts/NQFKYguSJLI"
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "interview-memory-sections",
+  "url": "https://youtube.com/shorts/i51cAwvogXo"
  }
 ]
